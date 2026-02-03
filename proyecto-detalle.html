@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torre Residencial Altavista • ARK Construction</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .breadcrumb-nav{background:var(--white);padding:16px 0;border-bottom:1px solid var(--gray-200)}
+        .breadcrumb-nav .container{display:flex;align-items:center;gap:8px;font-size:14px}
+        .breadcrumb-nav a{color:var(--primary);text-decoration:none}
+        .breadcrumb-nav a:hover{text-decoration:underline}
+        .breadcrumb-nav span{color:var(--gray-500)}
+        
+        .project-hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:48px 0;color:var(--white)}
+        .project-hero .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+        .hero-info h1{font-size:36px;font-weight:800;margin-bottom:8px}
+        .hero-location{font-size:16px;opacity:.9;display:flex;align-items:center;gap:8px}
+        .hero-badge{background:var(--warning);color:var(--gray-800);padding:8px 20px;border-radius:50px;font-weight:600;font-size:14px}
+        
+        .project-content{padding:48px 0}
+        .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+        
+        .gallery-section{margin-bottom:32px}
+        .gallery-section h2{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:16px}
+        .gallery-main{width:100%;height:400px;background:linear-gradient(135deg,var(--gray-200),var(--gray-300));border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:120px;margin-bottom:16px}
+        .gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .gallery-thumb{height:80px;background:linear-gradient(135deg,var(--gray-100),var(--gray-200));border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;transition:var(--transition);border:3px solid transparent}
+        .gallery-thumb:hover,.gallery-thumb.active{border-color:var(--primary);transform:scale(1.05)}
+        
+        .description-section{margin-bottom:32px}
+        .description-section h2{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:16px}
+        .description-section p{color:var(--gray-600);line-height:1.8;margin-bottom:16px}
+        
+        .features-section{margin-bottom:32px}
+        .features-section h2{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:16px}
+        .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+        .feature-item{display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-50);border-radius:var(--radius);font-size:14px;color:var(--gray-700)}
+        .feature-icon{font-size:24px}
+        
+        .sidebar{position:sticky;top:100px}
+        .info-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;margin-bottom:24px}
+        .info-card-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:var(--white);padding:24px;text-align:center}
+        .price-label{font-size:14px;opacity:.9;margin-bottom:4px}
+        .price-value{font-size:32px;font-weight:800}
+        .info-card-body{padding:24px}
+        .info-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gray-100);font-size:14px}
+        .info-row:last-child{border-bottom:none}
+        .info-label{color:var(--gray-500)}
+        .info-value{font-weight:600;color:var(--gray-800)}
+        
+        .contact-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px}
+        .contact-card h3{font-size:18px;font-weight:700;color:var(--gray-800);margin-bottom:16px}
+        .btn-contact{display:block;width:100%;padding:14px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;text-align:center;margin-bottom:12px;transition:var(--transition);text-decoration:none}
+        .btn-whatsapp{background:#25d366;color:var(--white)}
+        .btn-whatsapp:hover{background:#128c7e}
+        .btn-call{background:var(--primary);color:var(--white)}
+        .btn-call:hover{background:var(--primary-dark)}
+        .btn-email{background:var(--gray-100);color:var(--gray-700);border:2px solid var(--gray-200)}
+        .btn-email:hover{border-color:var(--primary);color:var(--primary)}
+        
+        .map-section{margin-top:48px}
+        .map-section h2{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:16px}
+        .map-placeholder{width:100%;height:300px;background:linear-gradient(135deg,var(--gray-200),var(--gray-300));border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:64px}
+        
+        .related-section{padding:48px 0;background:var(--gray-50)}
+        .related-section h2{font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:24px}
+        .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        
+        @media(max-width:1024px){
+            .content-grid{grid-template-columns:1fr}
+            .sidebar{position:static}
+            .related-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:768px){
+            .project-hero .container{flex-direction:column;text-align:center}
+            .hero-info h1{font-size:28px}
+            .gallery-main{height:250px;font-size:80px}
+            .gallery-thumbs{grid-template-columns:repeat(2,1fr)}
+            .features-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">ARK</div>
+                <span class="logo-text">ARK Construction</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Proyectos</a>
+                <a href="admin/index.html" class="nav-link nav-admin">Admin Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="index.html">Proyectos</a>
+            <span>›</span>
+            <span>Torre Residencial Altavista</span>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="hero-info">
+                <h1>Torre Residencial Altavista</h1>
+                <p class="hero-location">📍 Zona 15, Ciudad de Guatemala</p>
+            </div>
+            <span class="hero-badge">🏗️ En Construcción</span>
+        </div>
+    </section>
+
+    <!-- Project Content -->
+    <section class="project-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Main Content -->
+                <div class="main-column">
+                    <!-- Gallery -->
+                    <div class="gallery-section">
+                        <h2>Galería del Proyecto</h2>
+                        <div class="gallery-main">🏗️</div>
+                        <div class="gallery-thumbs">
+                            <div class="gallery-thumb active">🏗️</div>
+                            <div class="gallery-thumb">🏢</div>
+                            <div class="gallery-thumb">🛋️</div>
+                            <div class="gallery-thumb">🌳</div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="description-section">
+                        <h2>Descripción del Proyecto</h2>
+                        <p>
+                            <strong>Torre Residencial Altavista</strong> es un exclusivo desarrollo habitacional de 8 niveles 
+                            ubicado en una de las zonas más cotizadas de la Ciudad de Guatemala. Este proyecto representa 
+                            lo mejor en diseño arquitectónico contemporáneo, combinando elegancia, funcionalidad y sostenibilidad.
+                        </p>
+                        <p>
+                            Cada apartamento ha sido diseñado pensando en el máximo aprovechamiento del espacio, con amplias 
+                            áreas sociales, dormitorios con walking closet, cocinas equipadas con electrodomésticos de alta gama 
+                            y acabados de primera calidad en cada rincón.
+                        </p>
+                        <p>
+                            El proyecto cuenta con amenidades exclusivas que incluyen: lobby con recepción 24/7, gimnasio 
+                            completamente equipado, salón de eventos, área de coworking, terraza con BBQ, jardines y áreas 
+                            verdes diseñadas para el esparcimiento de toda la familia.
+                        </p>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="features-section">
+                        <h2>Características y Amenidades</h2>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <span class="feature-icon">🏢</span>
+                                <span>8 niveles de apartamentos</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🏠</span>
+                                <span>24 unidades exclusivas</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📐</span>
+                                <span>120 - 180 m² por unidad</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🚗</span>
+                                <span>2 parqueos por apartamento</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🏋️</span>
+                                <span>Gimnasio equipado</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🎉</span>
+                                <span>Salón de eventos</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">💻</span>
+                                <span>Área de coworking</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🌳</span>
+                                <span>Jardines y áreas verdes</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🔒</span>
+                                <span>Seguridad 24/7</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🍖</span>
+                                <span>Terraza con BBQ</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🛗</span>
+                                <span>2 elevadores de alta velocidad</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">♿</span>
+                                <span>Accesibilidad universal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="map-section">
+                        <h2>Ubicación</h2>
+                        <div class="map-placeholder">🗺️</div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Price Card -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <p class="price-label">Precio desde</p>
+                            <p class="price-value">$185,000</p>
+                        </div>
+                        <div class="info-card-body">
+                            <div class="info-row">
+                                <span class="info-label">Tipo</span>
+                                <span class="info-value">Apartamentos</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Unidades</span>
+                                <span class="info-value">24</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Área</span>
+                                <span class="info-value">120 - 180 m²</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Dormitorios</span>
+                                <span class="info-value">2 - 3</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Baños</span>
+                                <span class="info-value">2 - 3</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Parqueos</span>
+                                <span class="info-value">2 incluidos</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Entrega estimada</span>
+                                <span class="info-value">Q4 2027</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Avance de obra</span>
+                                <span class="info-value">45%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card -->
+                    <div class="contact-card">
+                        <h3>¿Interesado en este proyecto?</h3>
+                        <a href="#" class="btn-contact btn-whatsapp">📱 WhatsApp</a>
+                        <a href="#" class="btn-contact btn-call">📞 Llamar ahora</a>
+                        <a href="#" class="btn-contact btn-email">✉️ Enviar correo</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Projects -->
+    <section class="related-section">
+        <div class="container">
+            <h2>Otros Proyectos que te pueden interesar</h2>
+            <div class="related-grid">
+                <article class="project-card">
+                    <div class="project-image">
+                        <div class="project-image-placeholder"><span>🏠</span></div>
+                        <span class="project-badge badge-sale">En Venta</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Residencial Los Encinos</h3>
+                        <p class="project-location">📍 Carretera a El Salvador, Km 18</p>
+                        <div class="project-footer">
+                            <span class="project-price">Desde $245,000</span>
+                            <a href="proyecto-detalle.html" class="btn-details">Ver Detalles →</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <div class="project-image-placeholder"><span>🏢</span></div>
+                        <span class="project-badge badge-construction">En Construcción</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Oficinas Corporativas Nexus</h3>
+                        <p class="project-location">📍 Zona 14, Ciudad de Guatemala</p>
+                        <div class="project-footer">
+                            <span class="project-price">Desde $320,000</span>
+                            <a href="proyecto-detalle.html" class="btn-details">Ver Detalles →</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <div class="project-image-placeholder"><span>🏘️</span></div>
+                        <span class="project-badge badge-sale">En Venta</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Villas del Lago</h3>
+                        <p class="project-location">📍 Panajachel, Sololá</p>
+                        <div class="project-footer">
+                            <span class="project-price">Desde $450,000</span>
+                            <a href="proyecto-detalle.html" class="btn-details">Ver Detalles →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">ARK</div>
+                        <span class="logo-text">ARK Construction</span>
+                    </div>
+                    <p>Construyendo el futuro, un proyecto a la vez.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <a href="index.html">Proyectos</a>
+                    <a href="admin/index.html">Admin Panel</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p>📞 +502 2345-6789</p>
+                    <p>✉️ info@arkconstruction.gt</p>
+                    <p>📍 Zona 10, Ciudad de Guatemala</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ARK Construction. Todos los derechos reservados.</p>
+                <p class="footer-tech">Demo generado con HTML/CSS • Sin JavaScript</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

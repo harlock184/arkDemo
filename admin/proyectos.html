@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Proyectos • ARK Construction Admin</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <style>
+        .page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+        .page-title{font-size:28px;font-weight:700;color:var(--gray-800)}
+        .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:12px 24px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+        .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+        .projects-list{display:flex;flex-direction:column;gap:16px}
+        .project-row{background:var(--white);border-radius:var(--radius-lg);padding:20px 24px;display:flex;align-items:center;gap:24px;box-shadow:var(--shadow);transition:var(--transition)}
+        .project-row:hover{box-shadow:var(--shadow-lg);transform:translateX(4px)}
+        .row-thumb{width:80px;height:60px;background:var(--gray-100);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+        .row-info{flex:1}
+        .row-title{font-size:18px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+        .row-location{font-size:13px;color:var(--gray-500)}
+        .row-meta{display:flex;gap:24px;align-items:center}
+        .meta-block{text-align:center}
+        .meta-value{display:block;font-size:18px;font-weight:700;color:var(--gray-800)}
+        .meta-label{font-size:11px;color:var(--gray-500);text-transform:uppercase}
+        .row-actions{display:flex;gap:8px}
+        .btn-sm{padding:8px 14px;border:none;border-radius:var(--radius);font-size:12px;font-weight:500;cursor:pointer;transition:var(--transition)}
+        .btn-gallery{background:#e0e7ff;color:#4338ca}.btn-gallery:hover{background:#4338ca;color:#fff}
+        .btn-edit{background:var(--gray-100);color:var(--gray-700)}.btn-edit:hover{background:var(--primary);color:#fff}
+        .btn-delete{background:#fee2e2;color:#dc2626}.btn-delete:hover{background:#dc2626;color:#fff}
+        .empty-state{background:var(--white);border-radius:var(--radius-lg);padding:60px;text-align:center;box-shadow:var(--shadow)}
+        .empty-icon{font-size:64px;margin-bottom:16px;display:block}
+        .empty-title{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:8px}
+        .empty-desc{color:var(--gray-500);margin-bottom:24px}
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">ARK</div>
+                    <span class="logo-text">Admin</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link"><span class="link-icon">📊</span><span>Dashboard</span></a>
+                <a href="proyectos.html" class="sidebar-link active"><span class="link-icon">🏗️</span><span>Proyectos</span></a>
+                <a href="#" class="sidebar-link"><span class="link-icon">🖼️</span><span>Galería</span></a>
+                <a href="#" class="sidebar-link"><span class="link-icon">👥</span><span>Usuarios</span></a>
+                <a href="#" class="sidebar-link"><span class="link-icon">⚙️</span><span>Configuración</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="sidebar-link link-back"><span class="link-icon">←</span><span>Ver Sitio Público</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1>Proyectos</h1>
+                    <span class="breadcrumb">Inicio > Proyectos</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-menu">
+                        <div class="user-avatar">JD</div>
+                        <span class="user-name">Juan Developer</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2 class="page-title">Todos los Proyectos (6)</h2>
+                    <button class="btn-primary">➕ Nuevo Proyecto</button>
+                </div>
+
+                <div class="projects-list">
+                    <div class="project-row">
+                        <div class="row-thumb">🏗️</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Torre Residencial Altavista</h3>
+                            <p class="row-location">📍 Zona 15, Ciudad de Guatemala</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">45</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-construction">En Construcción</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="project-row">
+                        <div class="row-thumb">🏠</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Residencial Los Encinos</h3>
+                            <p class="row-location">📍 Carretera a El Salvador, Km 18</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">72</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-sale">En Venta</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="project-row">
+                        <div class="row-thumb">🏬</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Centro Comercial Plaza ARK</h3>
+                            <p class="row-location">📍 Zona 10, Ciudad de Guatemala</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">58</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-completed">Completado</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="project-row">
+                        <div class="row-thumb">🏢</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Oficinas Corporativas Nexus</h3>
+                            <p class="row-location">📍 Zona 14, Ciudad de Guatemala</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">31</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-construction">En Construcción</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="project-row">
+                        <div class="row-thumb">🏘️</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Villas del Lago</h3>
+                            <p class="row-location">📍 Panajachel, Sololá</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">28</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-sale">En Venta</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="project-row">
+                        <div class="row-thumb">🏗️</div>
+                        <div class="row-info">
+                            <h3 class="row-title">Parque Industrial ARK</h3>
+                            <p class="row-location">📍 Amatitlán, Guatemala</p>
+                        </div>
+                        <div class="row-meta">
+                            <div class="meta-block"><span class="meta-value">42</span><span class="meta-label">Imágenes</span></div>
+                            <div class="meta-block"><span class="status-badge badge-completed">Completado</span></div>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-sm btn-gallery">🖼️ Galería</button>
+                            <button class="btn-sm btn-edit">✏️ Editar</button>
+                            <button class="btn-sm btn-delete">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="tech-footer">Demo HTML/CSS • Sin JavaScript</div>
+</body>
+</html>
